@@ -1,0 +1,17 @@
+/* Sistema visual: tokens editables */
+:root{color-scheme:light;--bone:#efebe4;--ink:#15120f;--night:#16120f;--steel:#e7e0d3;--wood:#8a4521;--pad:clamp(18px,2.2vw,30px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 16px/1.5 "Archivo Variable","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.dbg{position:fixed;right:12px;bottom:12px;z-index:50;width:min(320px,calc(100vw - 24px));padding:12px;background:var(--ink);color:var(--bone);font-size:13px}
+.dbg-row{display:flex;justify-content:space-between;margin-bottom:6px}
+.dbg-bar{height:3px;background:#3a332d;margin-bottom:10px}.dbg-bar i{display:block;height:100%;width:0;background:var(--bone)}
+.dbg-btns{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.dbg button{font:inherit;font-size:13px;padding:6px 8px;background:#2a241f;color:var(--bone);border:0;cursor:pointer}
+.dbg button.on{background:var(--wood)}
+.dbg label{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:8px}
+.dbg input{width:100%}

@@ -1,0 +1,99 @@
+<section class="scroller" id="intro" aria-label="Presentación">
+  <div class="stage" id="stage">
+    <div class="bg" id="bg"></div>
+    <div class="hero">
+      <div class="panel" id="panel"><div class="slot" id="slot"></div></div>
+      <div class="gallery" id="gallery" role="img" aria-label="Fotos de Seleggio tocando en bodas">
+        <div class="col"><div class="colin"></div></div>
+        <div class="col"><div class="colin"></div></div>
+        <div class="col"><div class="colin"></div></div>
+        <div class="col"><div class="colin"></div></div>
+        <div class="col"><div class="colin"></div></div>
+      </div>
+    </div>
+
+    <div class="media" id="media" aria-hidden="true">
+      <div class="tex tv" data-k="1"><svg class="grain" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><i class="board"></i></div>
+      <div class="tex tb" data-k="2"><svg class="grain" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><i class="board"></i></div>
+      <div class="tex tp" data-k="3"><svg class="grain" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+    </div>
+
+    <svg class="strings" id="strings" aria-hidden="true"></svg>
+
+    <div class="copy">
+      <h2 class="wm" id="wm"><span class="ln"><span>Música</span></span><span class="ln"><span>para tu boda.</span></span></h2>
+      <div class="inst" data-k="1"><h3><span>Violín</span></h3><p>La voz que lleva la melodía.</p></div>
+      <div class="inst" data-k="2"><h3><span>Contrabajo</span></h3><p>El pulso grave que lo sostiene todo.</p></div>
+      <div class="inst" data-k="3"><h3><span>Piano</span></h3><p>La armonía que lo envuelve.</p></div>
+      <div class="inst st" data-k="4"><h3><span>Una sola música.</span></h3></div>
+      <div class="inst st" data-k="5"><h3><span>Ceremonia religiosa</span></h3><p>De la entrada a la salida.</p></div>
+      <div class="inst st" data-k="6"><h3><span>Ceremonia civil</span></h3><p>Vuestra música, a medida.</p></div>
+      <div class="inst st" data-k="7"><h3><span>Cóctel</span></h3><p>Clásica, pop, rock y bandas sonoras.</p></div>
+      <div class="inst st" data-k="8"><h3><span>Desde Segovia</span></h3><p>Segovia y alrededores: Castilla y León y Madrid.</p></div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.scroller{position:relative;height:1200vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bg{position:absolute;inset:0;background:var(--bone)}
+.hero{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:42fr 58fr}
+.panel{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);background:var(--bone)}
+.slot{width:100%}
+.gallery{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 8px;overflow:hidden;background:var(--bone)}
+.col{display:flex;flex-direction:column;gap:8px}
+.col:nth-child(2){margin-top:-22%}.col:nth-child(3){margin-top:-48%}.col:nth-child(n+4){display:none}
+.colin{display:flex;flex-direction:column;gap:8px}
+.tile{position:relative;margin:0;background:var(--ink)}
+.tile svg{display:block;width:100%;height:auto}
+.tile img{display:block;width:100%;height:auto;filter:saturate(.92) contrast(1.02)}
+.vl{position:absolute;left:6px;bottom:6px;padding:2px 7px;background:var(--bone);color:var(--ink);font-size:13px}
+.vid.on .vb line{animation:vib .09s linear infinite alternate}
+@keyframes vib{to{transform:translateX(.35px)}}
+.vid.on .pk{animation:press 2.4s ease-in-out infinite}
+@keyframes press{0%,40%,100%{fill:#f5f1ea}50%,80%{fill:#d8cfbf}}
+.vid.on .hm>g{animation:bob 1.3s ease-in-out infinite alternate}
+.vid.on .hm>g:nth-child(3n+2){animation-delay:.4s}.vid.on .hm>g:nth-child(3n){animation-delay:.8s}
+@keyframes bob{to{transform:translateY(-3px)}}
+.rest .vid *{animation-play-state:paused!important}
+.media{position:absolute;top:0;bottom:0;left:0;z-index:2;width:200px;clip-path:inset(100% 0% 0% 0%)}
+.tex{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.tex svg{position:absolute;inset:0;width:100%;height:100%}
+.tv{background:#8a4521}.tb{background:#57301a}.tp{background:#1f1915}
+.board{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);background:#0d0a08}
+.tv .board{width:var(--bv,60px)}.tb .board{width:var(--bb,160px)}
+.strings{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;--sc:#15120f;overflow:visible}
+.drw path{fill:none;stroke:var(--sc);stroke-linecap:round;stroke-linejoin:round}.drw .fx path{stroke:var(--wood)}.drw .fx .moon{fill:#f2e2bd;stroke:var(--sc);stroke-width:1.6}.drw .fx .star{stroke:var(--sc);stroke-width:1.2}.drw .tip{fill:var(--wood)}
+.strings path{fill:none;stroke:var(--sc);stroke-linecap:round}
+.s-gl path{stroke:#ffc97a;stroke-linecap:round}.s-sh path,.s-ed path{stroke:#000}.s-wd path{stroke:#3d3832;stroke-linecap:butt}.s-hl path{stroke:#fffaf0}
+.fig .s-sh path,.fig .s-ed path{stroke:#000}.fig .s-wd path{stroke:#3d3832;stroke-linecap:butt}.fig .s-hl path{stroke:#fffaf0}
+.notes .f,.notes .k{fill:var(--sc)}.notes .o,.notes .s{fill:none;stroke:var(--sc)}.notes .ac{fill:var(--wood)}.notes .ac.s{fill:none;stroke:var(--wood)}
+.mus{font-family:"Noto Music"}.ex{font-family:Georgia,"Times New Roman",serif;font-style:italic}.dyn{font-weight:700}
+.copy{position:absolute;inset:0;z-index:4;pointer-events:none}
+.wm{position:absolute;left:var(--pad);top:24%;margin:0;font-size:clamp(56px,10.5vw,190px);line-height:.92;font-weight:500;font-stretch:78%;letter-spacing:-.03em}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}.ln>span{display:block}
+.inst{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);color:var(--bone);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);padding:0}
+
+.inst h3{margin:0;overflow:hidden;font-size:clamp(64px,9vw,160px);line-height:.9;font-weight:300;font-stretch:62%;letter-spacing:-.02em}
+.inst h3>span{display:block}
+.inst p{margin:0;max-width:34ch;font-size:clamp(16px,1.25vw,19px);line-height:1.4}
+.inst small{display:block;margin-top:8px;font-size:13px;opacity:.6}
+.inst.st{color:var(--ink)}
+.inst:not(.st) h3>span,.inst:not(.st) p{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.75),0 0 26px rgba(0,0,0,.5)}
+.inst:not(.st) h3{padding:32px;margin:-32px}
+.inst.st h3{font-size:clamp(52px,7vw,130px);font-weight:500;font-stretch:78%;line-height:.95;padding:0 0 .16em;margin-bottom:-.08em}
+.inst{bottom:calc(var(--pad) + env(safe-area-inset-bottom))}
+@media (max-width:899.98px){
+  .scroller{height:900vh}
+  .hero{display:block}
+  .gallery{position:absolute;inset:0;gap:6px;padding:0 6px}
+  .panel{position:absolute;left:0;bottom:0;width:min(88%,440px);padding:18px 18px 22px}
+  .col,.colin{gap:6px}
+  .wm{top:20%;font-size:16vw}
+  .inst{grid-template-columns:minmax(0,1fr);gap:8px}
+  .inst h3{font-size:13vw}
+  .inst p{font-size:15px;max-width:28ch}
+  .inst.st h3{font-size:14vw}
+}
+</style>

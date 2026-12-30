@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/noto-music/index.css';
+import '../styles/global.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:image" content={new URL(`${import.meta.env.BASE_URL}images/g27.jpg`, Astro.site)}>
+  <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin>
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <meta name="theme-color" content="#efebe4">
+  <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml">
+</head>
+<body>
+  <slot />
+</body>
+</html>

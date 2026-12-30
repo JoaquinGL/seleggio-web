@@ -1,0 +1,59 @@
+<section class="next">
+  <div class="nx" id="trio">
+    <h2>Más de veinte años haciendo música.</h2>
+    <p>Violín, contrabajo y piano. Tres músicas de Segovia.</p>
+    <div class="rows">
+      <div class="rw"><div class="row"><div class="pf"><div class="pfx"><img src="images/marina-alba.jpg" alt="Marina Alba con su violín" loading="lazy" decoding="async"></div></div>
+        <h3>Violín</h3><div><b>Marina Alba</b><span class="rl">Violinista</span><p>Titulada Superior en Música · Salamanca</p></div></div></div>
+      <div class="rw"><div class="row"><div class="pf"><div class="pfx"><img src="images/marina-cuerdo.jpg" alt="Marina Cuerdo con su contrabajo" loading="lazy" decoding="async"></div></div>
+        <h3>Contrabajo</h3><div><b>Marina Cuerdo</b><span class="rl">Contrabajista</span><p>Titulada en Enseñanzas Profesionales de Música · Madrid</p></div></div></div>
+      <div class="rw"><div class="row"><div class="pf"><div class="pfx"><img src="images/andrea-garcia.jpg" alt="Andrea García junto al piano" loading="lazy" decoding="async"></div></div>
+        <h3>Piano</h3><div><b>Andrea García</b><span class="rl">Pianista</span><p>Titulada Superior en Música · Salamanca</p></div></div></div>
+    </div>
+  </div>
+
+  <div class="nx" id="escuchanos">
+    <h2>Escúchanos.</h2>
+    
+  </div>
+
+  <div class="nx" id="cierre">
+    <h2>Hablemos de vuestra boda.</h2>
+    <p>Contadnos la fecha y el lugar, y preparamos juntos la música.</p>
+  </div>
+  <footer class="end" id="contacto">
+    <b>seleggio</b>
+    
+  </footer>
+</section>
+
+<style is:global>
+.next{position:relative;overflow-x:clip;padding:12vh var(--pad) 10vh calc(var(--pad) + 52px)}
+.next::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:24px;--k:var(--ink);background:linear-gradient(var(--k),var(--k)) 0 0/2.1px 100% no-repeat,linear-gradient(var(--k),var(--k)) 7.25px 0/1.6px 100% no-repeat,linear-gradient(var(--k),var(--k)) 14.45px 0/1.2px 100% no-repeat,linear-gradient(var(--k),var(--k)) 21.6px 0/.9px 100% no-repeat}
+.nx{max-width:1240px;margin-bottom:16vh}
+.nx h2{margin:0;font-size:clamp(52px,9vw,170px);line-height:.92;font-weight:500;font-stretch:78%;letter-spacing:-.03em;max-width:12ch}
+.nx p{margin:28px 0 0;max-width:46ch;font-size:clamp(17px,1.4vw,20px)}
+.nx small{display:block;margin-top:12px;font-size:13px;opacity:.6}
+.rows{margin-top:clamp(32px,6vh,64px);border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:clamp(140px,15vw,220px) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(18px,3vh,32px) 0;border-bottom:1px solid var(--ink)}
+.row.sv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.gl{display:block;width:100%;height:auto;background:#16120f}
+.rw{height:auto}
+.pf{position:relative;width:100%;aspect-ratio:3/4}
+.pfx{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;z-index:6;background:#16120f}
+.pfx img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:50% 40%}
+@media (prefers-reduced-motion:reduce){.rw{height:auto}.rw .row{position:static}}
+.fig path{fill:none;stroke:#e7e0d3;stroke-linecap:round}
+.fig .ph circle{fill:#e7e0d3}.fig .ph text{font:600 11px "Archivo Variable",sans-serif;fill:#15120f}
+.row h3{margin:0;font-size:clamp(44px,7vw,120px);line-height:.9;font-weight:300;font-stretch:62%;letter-spacing:-.02em}
+.row.sv h3{font-weight:500;font-stretch:78%;font-size:clamp(36px,5vw,84px)}
+.row b{display:block;font-size:clamp(17px,1.4vw,20px);font-weight:600}
+.row p{margin:6px 0 0;font-size:16px;max-width:42ch}
+.rl{display:block;margin-top:2px;font-size:16px;font-style:italic;color:var(--wood)}
+.row .rl+p{font-size:14px;opacity:.75}
+@media (max-width:899.98px){.row h3{font-size:38px}.row{grid-template-columns:112px minmax(0,1fr);gap:4px 16px}.row>div:not(.pf){grid-column:2}.gl,.pf{grid-row:span 2;grid-column:1}.row.sv{grid-template-columns:minmax(0,1fr)}.row.sv>div{grid-column:1}}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:24px;border-top:1px solid var(--ink)}
+.end b{font-size:clamp(64px,16vw,280px);line-height:.8;font-weight:800;font-stretch:112%;letter-spacing:-.045em}
+.end p{margin:0;font-size:15px;max-width:30ch}
+@media (max-width:899.98px){.next{padding-left:calc(var(--pad) + 30px)}.next::before{left:11px;background:linear-gradient(var(--k),var(--k)) 0 0/1.9px 100% no-repeat,linear-gradient(var(--k),var(--k)) 7.2px 0/1.45px 100% no-repeat,linear-gradient(var(--k),var(--k)) 14.4px 0/1.1px 100% no-repeat,linear-gradient(var(--k),var(--k)) 21.6px 0/.8px 100% no-repeat}}
+</style>

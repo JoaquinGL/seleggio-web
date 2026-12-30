@@ -1,0 +1,13 @@
+<section class="rmv" id="rmv" aria-label="Presentación sin animación"></section>
+
+<style is:global>
+.rmv{display:none;padding:110px var(--pad) 40px}
+.rmv h2{margin:0 0 24px;font-size:clamp(48px,9vw,140px);line-height:.92;font-weight:500;font-stretch:78%;letter-spacing:-.03em}
+.rmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:64px}
+.rmf{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.rmf figure{margin:0}.rmf svg{display:block;width:100%;height:auto;background:var(--night)}
+.rmf figure:last-child svg{background:var(--bone);outline:1px solid #d6cfc3}
+.rmf h3{margin:12px 0 4px;font-size:32px;line-height:1;font-weight:400;font-stretch:62%}
+.rmf p{margin:0;font-size:16px}
+@media (prefers-reduced-motion:reduce){.top{position:absolute}.mini{display:none}.scroller{display:none}.rmv{display:block}.js .logo{transform:none!important;left:var(--pad);top:var(--pad);font-size:32px}}
+</style>

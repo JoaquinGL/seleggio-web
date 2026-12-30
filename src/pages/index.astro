@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Intro from '../components/Intro.astro';
+import IntroStatic from '../components/IntroStatic.astro';
+import Servicios from '../components/Servicios.astro';
+---
+<Base
+  title="Seleggio · Música en directo para bodas en Segovia"
+  description="Trío de violín, contrabajo y piano para ceremonias religiosas, bodas civiles y cócteles en Segovia y alrededores.">
+  <Header />
+  <main>
+    <h1 class="vh">Seleggio, música en directo para bodas con violín, contrabajo y piano, desde Segovia</h1>
+    <Intro />
+    <IntroStatic />
+    <Servicios />
+  </main>
+  <script>import '../scripts/seleggio.js';</script>
+</Base>
