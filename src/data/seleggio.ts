@@ -11,7 +11,7 @@ export interface Enlace {
 }
 
 export const REDES: Enlace[] = [
-  { id: 'instagram', nombre: 'Instagram', url: 'https://www.instagram.com/seleggiotrio/', mostrar: true, nota: 'Pendiente de verificar la cuenta' },
+  { id: 'instagram', nombre: 'Instagram', url: 'https://www.instagram.com/seleggiotrio/', mostrar: true },
   { id: 'youtube', nombre: 'YouTube', url: 'https://www.youtube.com/channel/UCHfnbr1HuRSWUtZqZzZWXoQ', mostrar: true },
   { id: 'tiktok', nombre: 'TikTok', url: '', mostrar: false },
   { id: 'facebook', nombre: 'Facebook', url: 'https://www.facebook.com/seleggio', mostrar: false, nota: 'Aparece en la web antigua; sin confirmar' },
