@@ -254,7 +254,7 @@ function makeEngine(svg) {
       if (best >= 0) { const s = seg[best], u = best >= 0 && y > G.keyY ? .5 : ((x - s.x1)*(s.x2 - s.x1) + (y - s.y1)*(s.y2 - s.y1))/((s.x2 - s.x1)**2 + (s.y2 - s.y1)**2);
         this.hit(best, u, (best % 2 ? 1 : -1)*520); }
       return best >= 0; },
-    draw(p, np, time, kick, kp = 1) { PH = p;
+    draw(p, np, time, kick, kp = 1) { if (!G) return; PH = p;
       const a = Math.min(Math.floor(p), 4), t = smooth(clamp(p - a, 0, 1)), pan = smooth(clamp(np, 0, 1))*G.pan;
       for (let i = 0; i < N; i++) {
         const k0 = key(a, i, W, H, desk, G, pan), k1 = key(a+1, i, W, H, desk, G, pan);
@@ -679,7 +679,7 @@ function build(isDesk) {
 function buildStatic() {
   const box = $('#rmv'); if (box.dataset.done) return; box.dataset.done = '1';
   const tiles = PH.flat().slice(0, 8).map(t => tileHTML(t, 0)).join('');
-  const txt = k => $(`.inst[data-k="${k}"] p`).textContent;
+  const txt = k => $(`.inst[data-k="${k}"] p`)?.textContent ?? "";
   const names = ['Violín', 'Contrabajo', 'Piano', 'Una sola música.'];
   box.innerHTML = `<div class="rmg">${tiles}</div><h2>Música para tu boda.</h2><div class="rmf">${names.map((n, i) =>
     `<figure><svg style="--sc:${i < 3 ? COL.steel : COL.ink}" class="strings" aria-hidden="true"></svg><h3>${n}</h3><p>${txt(i+1)}</p></figure>`).join('')}</div>`;

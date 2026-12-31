@@ -1,3 +1,14 @@
+---
+import Icon from './Icon.astro';
+import Redes from './Redes.astro';
+import { CONTACTO } from '../data/seleggio';
+const vias = [
+  CONTACTO.whatsapp.mostrar && { icono: 'whatsapp', texto: 'Escríbenos por WhatsApp', detalle: CONTACTO.whatsapp.texto, url: CONTACTO.whatsapp.url, externo: true },
+  CONTACTO.correo.mostrar && { icono: 'correo', texto: 'Envíanos un correo', detalle: CONTACTO.correo.direccion, url: `mailto:${CONTACTO.correo.direccion}`, externo: false },
+  CONTACTO.bodasnet.mostrar && { icono: 'opiniones', texto: 'Opiniones en Bodas.net', detalle: 'Lo que cuentan las parejas', url: CONTACTO.bodasnet.url, externo: true },
+].filter(Boolean) as { icono: string; texto: string; detalle: string; url: string; externo: boolean }[];
+const flecha = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+---
 <section class="next">
   <div class="nx" id="trio">
     <h2>Más de veinte años haciendo música.</h2>
@@ -14,18 +25,37 @@
 
   <div class="nx" id="escuchanos">
     <h2>Escúchanos.</h2>
-    
+    <div class="mas">
+      <p>Más música, más momentos.</p>
+      <Redes />
+    </div>
   </div>
 
-  <div class="nx" id="cierre">
+  <div class="nx contacto" id="contacto">
     <h2>Hablemos de vuestra boda.</h2>
-    <p>Contadnos la fecha y el lugar, y preparamos juntos la música.</p>
+    <p>Contadnos la fecha y el lugar, y preparamos juntas la música.</p>
+    <ul class="vias" role="list">
+      {vias.map(v => (
+        <li><a class="via" href={v.url} {...(v.externo ? { target: '_blank', rel: 'noopener' } : {})}>
+          <Icon name={v.icono} size={22} />
+          <span class="vt">{v.texto}<small>{v.detalle}</small></span>
+          <span class="va" set:html={flecha} />
+        </a></li>
+      ))}
+    </ul>
   </div>
-  <footer class="end" id="contacto">
-    <b>seleggio</b>
-    
-  </footer>
+  <svg class="cuerdas" aria-hidden="true"></svg>
 </section>
+
+<footer class="pie">
+  <b>seleggio</b>
+  <div class="pie-d">
+    <span>{CONTACTO.ciudad}</span>
+    <Redes />
+  </div>
+</footer>
+
+<script>import '../scripts/contacto.js';</script>
 
 <style is:global>
 .next{position:relative;overflow-x:clip;padding:12vh var(--pad) 10vh calc(var(--pad) + 52px)}
@@ -56,4 +86,32 @@
 .end b{font-size:clamp(64px,16vw,280px);line-height:.8;font-weight:800;font-stretch:112%;letter-spacing:-.045em}
 .end p{margin:0;font-size:15px;max-width:30ch}
 @media (max-width:899.98px){.next{padding-left:calc(var(--pad) + 30px)}.next::before{left:11px;background:linear-gradient(var(--k),var(--k)) 0 0/1.9px 100% no-repeat,linear-gradient(var(--k),var(--k)) 7.2px 0/1.45px 100% no-repeat,linear-gradient(var(--k),var(--k)) 14.4px 0/1.1px 100% no-repeat,linear-gradient(var(--k),var(--k)) 21.6px 0/.8px 100% no-repeat}}
+/* Escúchanos: cierre con redes */
+.mas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:clamp(28px,5vh,56px)}
+.mas p{margin:0;font-size:clamp(17px,1.4vw,20px);font-style:italic;color:var(--wood)}
+
+/* Contacto: las cuerdas se convierten en los separadores */
+.contacto{margin-bottom:0}
+.vias{margin:clamp(40px,7vh,80px) 0 0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.vias li{border-bottom:1px solid var(--ink)}
+.next.con-cuerdas .vias,.next.con-cuerdas .vias li{border-color:transparent}
+.via{display:grid;grid-template-columns:28px minmax(0,1fr) 24px;align-items:center;gap:clamp(14px,2vw,28px);min-height:64px;padding:clamp(18px,3vh,30px) 0;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.via .ic{opacity:.78;transition:opacity .3s}
+.vt{font-size:clamp(26px,3.6vw,52px);line-height:1;font-weight:500;font-stretch:78%;letter-spacing:-.02em;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.vt small{display:block;margin-top:8px;font-size:14px;font-weight:400;font-stretch:100%;letter-spacing:0;opacity:.6}
+.va{display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.via:hover .vt{transform:translateX(6px)}
+.via:hover .va{transform:translate(3px,-3px)}
+.via:hover .ic{opacity:1}
+.via:active .vt{transform:translateX(3px)}
+.via:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px}
+.next.con-cuerdas::before{bottom:var(--fin,0px)}
+.cuerdas{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cuerdas path{fill:none;stroke:var(--ink);stroke-linecap:butt;stroke-linejoin:round}
+
+/* Pie: el cierre de siempre, con la ciudad y las redes */
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin:0 var(--pad) 0 calc(var(--pad) + 52px);padding:24px 0 var(--pad)}
+.pie b{font-size:clamp(64px,16vw,280px);line-height:.8;font-weight:800;font-stretch:112%;letter-spacing:-.045em}
+.pie-d{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:15px}
+@media (max-width:899.98px){.pie{margin-left:calc(var(--pad) + 30px)}}
 </style>

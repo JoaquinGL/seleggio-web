@@ -1,0 +1,13 @@
+---
+import { ICONS } from '../data/icons';
+interface Props { name: string; size?: number }
+const { name, size = 20 } = Astro.props;
+const ic = ICONS[name];
+---
+{ic && (
+  <svg class="ic" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+    {ic.stroke
+      ? <path d={ic.d} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      : <path d={ic.d} fill="currentColor" />}
+  </svg>
+)}

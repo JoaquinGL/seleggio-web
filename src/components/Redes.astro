@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { REDES, visibles } from '../data/seleggio';
+interface Props { class?: string }
+const redes = visibles(REDES);
+---
+<ul class:list={['redes', Astro.props.class]} role="list">
+  {redes.map(r => (
+    <li><a href={r.url} target="_blank" rel="noopener" aria-label={`Seleggio en ${r.nombre}`}><Icon name={r.id} size={22} /></a></li>
+  ))}
+</ul>
+
+<style is:global>
+.redes{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.redes a{display:grid;place-items:center;width:44px;height:44px;color:var(--ink);opacity:.82;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.redes a:hover{opacity:1;transform:translateY(-2px)}
+.redes a:active{transform:scale(.92)}
+.redes a:focus-visible{outline:1.5px solid currentColor;outline-offset:2px}
+.redes li:first-child a{margin-left:-11px}
+</style>
