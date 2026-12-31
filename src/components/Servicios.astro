@@ -5,7 +5,7 @@ import { CONTACTO } from '../data/seleggio';
 const vias = [
   CONTACTO.whatsapp.mostrar && { icono: 'whatsapp', texto: 'Escríbenos por WhatsApp', detalle: CONTACTO.whatsapp.texto, url: CONTACTO.whatsapp.url, externo: true },
   CONTACTO.correo.mostrar && { icono: 'correo', texto: 'Envíanos un correo', detalle: CONTACTO.correo.direccion, url: `mailto:${CONTACTO.correo.direccion}`, externo: false },
-  CONTACTO.bodasnet.mostrar && { icono: 'opiniones', texto: 'Opiniones en Bodas.net', detalle: 'Lo que cuentan las parejas', url: CONTACTO.bodasnet.url, externo: true },
+  CONTACTO.bodasnet.mostrar && { icono: 'opiniones', texto: 'Opiniones en Bodas.net', detalle: `${CONTACTO.bodasnet.premios} Wedding Awards`, url: CONTACTO.bodasnet.url, externo: true },
 ].filter(Boolean) as { icono: string; texto: string; detalle: string; url: string; externo: boolean }[];
 const flecha = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 ---
@@ -30,6 +30,14 @@ const flecha = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="tru
       <Redes />
     </div>
   </div>
+
+  {CONTACTO.bodasnet.mostrar && CONTACTO.bodasnet.premios > 0 && (
+    <a class="nx premios" href={CONTACTO.bodasnet.url} target="_blank" rel="noopener">
+      <span class="pr-n">{CONTACTO.bodasnet.premios}</span>
+      <span class="pr-t"><b>Wedding Awards</b><span>de Bodas.net, los premios que dan las parejas con sus opiniones.</span></span>
+      <span class="va" set:html={flecha} />
+    </a>
+  )}
 
   <div class="nx contacto" id="contacto">
     <h2>Hablemos de vuestra boda.</h2>
@@ -89,6 +97,18 @@ const flecha = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="tru
 /* Escúchanos: cierre con redes */
 .mas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:clamp(28px,5vh,56px)}
 .mas p{margin:0;font-size:clamp(17px,1.4vw,20px);font-style:italic;color:var(--wood)}
+
+
+/* Wedding Awards: el reconocimiento de las parejas, destacado */
+.premios{display:grid;grid-template-columns:auto minmax(0,1fr) 24px;align-items:end;gap:clamp(16px,3vw,48px);color:var(--ink);text-decoration:none}
+.pr-n{font-size:clamp(150px,24vw,420px);line-height:.74;font-weight:300;font-stretch:62%;letter-spacing:-.05em;color:var(--wood)}
+.pr-t{padding-bottom:.4em}
+.pr-t b{display:block;font-size:clamp(34px,5vw,84px);line-height:.9;font-weight:500;font-stretch:78%;letter-spacing:-.02em}
+.pr-t span{display:block;margin-top:14px;max-width:34ch;font-size:clamp(16px,1.3vw,19px)}
+.premios .va{align-self:end;padding-bottom:.6em}
+.premios:hover .va{transform:translate(3px,-3px)}
+.premios:focus-visible{outline:1.5px solid var(--ink);outline-offset:6px}
+@media (max-width:899.98px){.premios{grid-template-columns:auto minmax(0,1fr);align-items:end}.premios .va{display:none}.pr-t{padding-bottom:.2em}}
 
 /* Contacto: las cuerdas se convierten en los separadores */
 .contacto{margin-bottom:0}

@@ -73,7 +73,7 @@ function setup() {
   gsap.utils.toArray('.via').forEach((el, i) => gsap.from(el, {
     autoAlpha: 0, y: 14, duration: .7, ease: 'power2.out', delay: i * .06,
     scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
-  gsap.utils.toArray('.mas, .pie > *').forEach(el => gsap.from(el, {
+  gsap.utils.toArray('.mas, .premios, .pie > *').forEach(el => gsap.from(el, {
     autoAlpha: 0, y: 40, duration: 1, ease: 'power3.out',
     scrollTrigger: { trigger: el, start: 'top 94%', once: true } }));
 }
