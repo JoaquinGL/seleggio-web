@@ -20,7 +20,9 @@ export const REDES: Enlace[] = [
 export const CONTACTO = {
   whatsapp: { url: 'https://wa.me/34660510639', texto: '660 510 639', mostrar: true },
   correo: { direccion: 'seleggio@hotmail.es', mostrar: true },
-  bodasnet: { url: 'https://www.bodas.net/musica/trio-musical-seleggio--e55603', mostrar: true, premios: 11 },
+  bodasnet: { url: 'https://www.bodas.net/musica/trio-musical-seleggio--e55603', mostrar: true, premios: 11,
+    valoracion: '5,0', recomiendan: 100,
+    aspectos: ['Calidad del servicio', 'Flexibilidad', 'Relación calidad/precio', 'Profesionalidad', 'Tiempo de respuesta'] },
   ciudad: 'Segovia · España',
 };
 
